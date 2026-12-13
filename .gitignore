@@ -1,0 +1,30 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments (Windows & macOS)
+.venv/
+venv/
+env/
+ENV/
+
+# OS specific files (Windows & macOS Apple Silicon)
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+# IDE settings
+.vscode/
+.idea/
+
+# Generated plots / exports (keep directory structure if needed)
+results/*.png
+results/*.json
+results/*.csv

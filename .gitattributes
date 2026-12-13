@@ -1,0 +1,6 @@
+# Normalizează automat sfârșitul de linie (LF) între Windows și macOS Apple Silicon
+# Previne conflictele false pe Git cauzate de CRLF (Windows) vs LF (macOS)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
