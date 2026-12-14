@@ -19,19 +19,19 @@ Vom folosi setul de date [UCI Car Evaluation](https://archive.ics.uci.edu/datase
 
 Fiecare membru are libertatea să își organizeze codul și structura propriei componente cum dorește, urmând pașii de mai jos:
 
-### Membru 1 — Date, Evaluare și Interfață Grafică
+### Membru 1 (Flavius) — Date, Evaluare și Interfață Grafică
 - **Pregătirea datelor:** citirea setului de date *Car Evaluation*, transformarea celor 6 caracteristici categoriale în valori numerice (și scalarea lor), plus gruparea claselor în două categorii binare pentru SVM: **Neacceptat** (`-1`, pentru `unacc`) și **Acceptat** (`+1`, pentru `acc`, `good`, `vgood`).
 - **Împărțirea setului de date:** extragerea unei mulțimi de antrenare (de dimensiune configurabilă, păstrând proporția claselor) și a unei mulțimi de testare.
 - **Evaluarea rezultatelor:** calcularea performanței clasificatorului (acuratețe, matrice de confuzie) pe mulțimea de antrenare — cerință obligatorie în barem — și pe cea de testare, plus generarea graficului cu evoluția fitness-ului pe generații.
 - **Interfața aplicației (Tkinter + Matplotlib):** o fereastră simplă (compatibilă Windows și macOS) din care se poate porni antrenarea, se pot vedea rezultatele/graficele și se pot selecta caracteristicile unei mașini noi pentru a vedea dacă este *Acceptată* sau *Neacceptată*.
 
-### Membru 2 — Algoritmul Evolutiv Standard cu Codare Reală
+### Membru 2 (Sebi) — Algoritmul Evolutiv Standard cu Codare Reală
 - **Reprezentarea și inițializarea populației:** fiecare individ din populație este un vector de valori reale din intervalul `[0, C]` (reprezentând multiplicatorii Lagrange, câte o valoare pentru fiecare exemplu din mulțimea de antrenare).
 - **Operatorii genetici (varianta standard din curs):** implementarea selecției părinților, a încrucișării (recombinării) pentru codare reală și a mutației pe valori reale, păstrând valorile în intervalul `[0, C]`.
 - **Bucla evolutivă pe generații:** evaluarea populației folosind funcția de fitness, aplicarea procedurii de ajustare a constrângerilor după generarea noilor indivizi, păstrarea celor mai bune soluții de la o generație la alta (elitism) și criteriul de oprire.
 - **Urmărirea convergenței:** salvarea celui mai bun fitness și a fitness-ului mediu la fiecare generație (pentru a putea fi afișate pe grafic) și testarea algoritmului pe o funcție matematică simplă înainte de integrarea cu SVM-ul.
 
-### Membru 3 — Problema Duală SVM și Ajustarea Constrângerilor
+### Membru 3 (Cosmin) — Problema Duală SVM și Ajustarea Constrângerilor
 - **Formularea matematică duală:** implementarea funcției nucleu (ex. liniar și RBF/polinomial) și a funcției obiectiv din problema duală a SVM-ului, care va fi maximizată drept funcție de fitness de către algoritmul evolutiv.
 - **Ajustarea multiplicatorilor Lagrange (Secțiunea V.C din articol):** implementarea procedurii prin care orice individ generat de algoritmul evolutiv este ajustat astfel încât multiplicatorii să rămână în `[0, C]`, iar suma produselor dintre multiplicatori și etichetele claselor (`-1` / `+1`) să fie egală cu `0`.
 - **Construirea clasificatorului final:** extragerea vectorilor suport pe baza multiplicatorilor optimi găsiți de algoritmul evolutiv și calcularea pragului de decizie (bias).
@@ -53,9 +53,9 @@ Fiecare membru are libertatea să își organizeze codul și structura propriei 
 
 | Membru | Rol |
 | --- | --- |
-| Membru 1 — *de completat* | Date, evaluare și interfață grafică |
-| Membru 2 — *de completat* | Algoritmul evolutiv standard cu codare reală |
-| Membru 3 — *de completat* | Problema duală SVM și ajustarea constrângerilor |
+| Flavius | Date, evaluare și interfață grafică |
+| Sebi | Algoritmul evolutiv standard cu codare reală |
+| Cosmin | Problema duală SVM și ajustarea constrângerilor |
 
 ## Pregătire mediu Python (Windows & macOS Apple Silicon)
 
